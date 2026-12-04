@@ -65,6 +65,7 @@ overrides:
   tinypool@<2.1.2: '>=2.1.2 <3'
   diff@>=4.0.0 <4.0.4: '>=4.0.4 <5'
   react-router@>=6.0.0 <7.18.0: '>=7.18.0 <8'
+  i18next@<26.3.4: '>=26.3.4 <27'
 
 patchedDependencies:
   braces@3.0.3: 1c2044eff1088fab06bd79053cef7a7feaadbf6b991c9af6145a55b3fba35323
@@ -3460,10 +3461,10 @@ packages:
   i18next-browser-languagedetector@8.3.0:
     resolution: {integrity: sha512-t7FtF+VyQ+XSy+GI1O9TXWsMzP4U2u0m27yxJcCbG4LaAbTQa3CXFXgG3LvRivS+ZoYah8yPv5NhMl+Wg6I8Fg==}
 
-  i18next@24.2.3:
-    resolution: {integrity: sha512-lfbf80OzkocvX7nmZtu7nSTNbrTYR52sLWxPtlXX1zAhVw8WEnFk4puUkCR4B1dNQwbSpEHHHemcZu//7EcB7A==}
+  i18next@26.7.2:
+    resolution: {integrity: sha512-RsOY3BeaCDdkk52NeJSFAXELQ2rQXBO/tOub6L8ue2ICPfR/FRDWDOfEDg4xMPd1SqO5goVYQ6i72qWEUB/PPw==}
     peerDependencies:
-      typescript: ^5
+      typescript: ^5 || ^6 || ^7
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -4649,7 +4650,7 @@ packages:
   react-i18next@15.7.4:
     resolution: {integrity: sha512-nyU8iKNrI5uDJch0z9+Y5XEr34b0wkyYj3Rp+tfbahxtlswxSCjcUL9H0nqXo9IR3/t5Y5PKIA3fx3MfUyR9Xw==}
     peerDependencies:
-      i18next: '>= 23.4.0'
+      i18next: '>=26.3.4 <27'
       react: '>= 16.8.0'
       react-dom: '*'
       react-native: '*'
@@ -6264,7 +6265,7 @@ snapshots:
       date-fns: 4.1.0
       downshift: 9.5.0(react@18.3.1)
       hoist-non-react-statics: 3.3.2
-      i18next: 24.2.3(typescript@5.9.3)
+      i18next: 26.7.2(typescript@5.9.3)
       i18next-browser-languagedetector: 8.3.0
       immutable: 5.2.1
       is-hotkey: 0.2.0
@@ -6288,7 +6289,7 @@ snapshots:
       react-dropzone: 14.3.5(react@18.3.1)
       react-highlight-words: 0.21.0(react@18.3.1)
       react-hook-form: 7.92.0(@types/react@18.3.31)(react@18.3.1)
-      react-i18next: 15.7.4(i18next@24.2.3(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
+      react-i18next: 15.7.4(i18next@26.7.2(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
       react-inlinesvg: 4.2.0(react@18.3.1)
       react-loading-skeleton: 3.5.0(react@18.3.1)
       react-router-dom: 5.3.4(react@18.3.1)
@@ -8875,9 +8876,7 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.14
 
-  i18next@24.2.3(typescript@5.9.3):
-    dependencies:
-      '@babel/runtime': 7.29.14
+  i18next@26.7.2(typescript@5.9.3):
     optionalDependencies:
       typescript: 5.9.3
 
@@ -10257,11 +10256,11 @@ snapshots:
     optionalDependencies:
       '@types/react': 18.3.31
 
-  react-i18next@15.7.4(i18next@24.2.3(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3):
+  react-i18next@15.7.4(i18next@26.7.2(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3):
     dependencies:
       '@babel/runtime': 7.29.14
       html-parse-stringify: 3.1.0
-      i18next: 24.2.3(typescript@5.9.3)
+      i18next: 26.7.2(typescript@5.9.3)
       react: 18.3.1
     optionalDependencies:
       react-dom: 18.3.1(react@18.3.1)
