@@ -70,7 +70,8 @@ RUN uv pip install --system -r requirements-enterprise-docker.txt
 FROM base AS prod
 
 # Remove build installers and their bundled dependencies from the runtime.
-RUN pip uninstall -y pip setuptools && \
+# uv (and its bundled Rust crates) is only needed to install requirements.
+RUN pip uninstall -y uv pip setuptools && \
     rm -rf /root/.cache /usr/local/lib/python3.15/ensurepip
 
 # Change to a non-root user (number is required by Kubernetes runAsNonRoot check)
