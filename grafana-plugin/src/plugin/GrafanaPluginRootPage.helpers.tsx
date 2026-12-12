@@ -1,18 +1,16 @@
 export function getQueryParams(): any {
   const searchParams = new URLSearchParams(window.location.search);
-  const result = {};
+  const result = new Map<string, string | string[]>();
   for (const [key, value] of searchParams) {
-    if (result[key]) {
-      // key already existing, we're handling an array
-      if (!Array.isArray(result[key])) {
-        result[key] = new Array(result[key]);
-      }
-
-      result[key].push(value);
+    const previous = result.get(key);
+    if (Array.isArray(previous)) {
+      previous.push(value);
+    } else if (previous !== undefined) {
+      result.set(key, [previous, value]);
     } else {
-      result[key] = value;
+      result.set(key, value);
     }
   }
 
-  return result;
+  return Object.fromEntries(result);
 }
