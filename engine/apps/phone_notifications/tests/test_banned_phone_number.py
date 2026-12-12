@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import pytest
 
 from apps.phone_notifications.models.banned_phone_number import BannedPhoneNumber, ban_phone_number
@@ -24,7 +26,9 @@ def test_ban_phone_number(make_organization, make_user_for_organization):
         unverified_phone_number=unbanned_phone_number,
     )
     reason = "usage too high"
-    ban_phone_number(banned_phone_number, reason)
+    with patch("apps.phone_notifications.models.banned_phone_number.logger") as logger:
+        ban_phone_number(banned_phone_number, reason)
+    logger.info.assert_called_once_with("ban_phone_number users=%d", 2)
     banned_user_1.refresh_from_db()
     assert banned_user_1._verified_phone_number is None
     assert banned_user_1.unverified_phone_number == banned_phone_number
