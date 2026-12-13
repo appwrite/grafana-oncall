@@ -66,7 +66,7 @@ defusedxml==0.7.1
     # via
     #   python3-openid
     #   social-auth-core
-django==5.2.19
+django==5.2.20
     # via
     #   -r requirements.in
     #   django-add-default-value
@@ -139,17 +139,13 @@ fcm-django==3.2.1
     # via -r requirements.in
 firebase-admin==7.7.0
     # via fcm-django
-google-api-core==2.44.0
+google-api-core[grpc]==2.44.0
     # via
     #   firebase-admin
     #   google-api-python-client
     #   google-cloud-core
     #   google-cloud-firestore
     #   google-cloud-storage
-google-api-core[grpc]==2.44.0
-    # via
-    #   firebase-admin
-    #   google-cloud-firestore
 google-api-python-client==2.202.0
     # via -r requirements.in
 google-auth==2.62.2
