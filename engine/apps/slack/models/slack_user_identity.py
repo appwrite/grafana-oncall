@@ -165,7 +165,7 @@ class SlackUserIdentity(models.Model):
         if self.cached_slack_login is None or self.cached_slack_login == "slack_token_revoked_unable_to_cache_login":
             sc = SlackClient(self.slack_team_identity)
             try:
-                result = sc.users_info(user=self.slack_id, team=self.slack_team_identity)
+                result = sc.users_info(user=self.slack_id, team=self.slack_team_identity.slack_id)
                 self.cached_slack_login = result["user"]["name"]
                 self.save()
             except SlackAPITokenError:
@@ -216,7 +216,7 @@ class SlackUserIdentity(models.Model):
         sc = SlackClient(self.slack_team_identity)
         logger.info("Update user profile info")
         try:
-            result = sc.users_info(user=self.slack_id, team=self.slack_team_identity)
+            result = sc.users_info(user=self.slack_id, team=self.slack_team_identity.slack_id)
         except SlackAPITokenError as e:
             logger.warning(f"Unable to get user info due token revoked or account inactive: {e}")
             result = None
