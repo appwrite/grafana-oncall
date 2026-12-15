@@ -465,7 +465,10 @@ ALERTMANAGER_PAYLOAD = {
         "__value_string__": "[ var='A' labels={name=backups-tor} type='query' value=0 ]",
         "__values__": '{"A":0}',
         "dashboard_url": "https://grafana.example/d/synthetics",
+        "datasource_uid": "PBFA97CFB590B2093",
+        "grafana_state_reason": "MissingSeries",
         "impact": "backups unverified",
+        "ref_id": "A",
         "summary": "Synthetic test failed two consecutive runs.",
         "runbook_url": "https://runbooks.example/synthetics",
     },
@@ -513,6 +516,9 @@ def test_a_card_keeps_every_label_and_drops_what_is_said_twice(integration):
     for reserved in ("__alert_rule_uid__", "__alert_rule_namespace_uid__", "__orgId__", "__values__"):
         assert reserved not in rendered, f"{reserved} should not reach a card"
     assert "terraform-alerts" not in rendered
+    # Grafana's evaluation details carry no underscores, and say nothing about the alert.
+    for internal in ("grafana_state_reason", "datasource_uid", "ref_id"):
+        assert internal not in rendered, f"{internal} should not reach a card"
     # The dashboard link is a button on the card.
     assert "dashboard_url" not in rendered
 

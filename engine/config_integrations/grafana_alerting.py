@@ -311,6 +311,9 @@ discord_message = """\
    of `values`, dropped only when there is a `values` to read instead of it. -#}
 {% set spoken = ["summary", "description", "runbook_url", "runbook_url_internal", "dashboard_url", "dashboardURL"] -%}
 {% set spoken = spoken + ["value_string"] if annotations.get("values") else spoken -%}
+{# How Grafana evaluated the rule, not what the alert says: a resolve whose query stopped returning the series
+   carries a reason such as MissingSeries, which reads as a fault on a card that reports a recovery. -#}
+{% set spoken = spoken + ["grafana_state_reason", "datasource_uid", "ref_id"] -%}
 {% set notes = [] -%}
 {% for key, value in annotations.items()
    if key not in spoken
