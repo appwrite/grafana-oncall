@@ -58,6 +58,7 @@ overrides:
   yaml@>=1.0.0 <1.10.3: ">=1.10.3 <2"
   brace-expansion@>=4.0.0 <5.0.12: ">=5.0.12 <6"
   compression@<1.8.2: ">=1.8.2 <2"
+  papaparse@<5.7.1: ">=5.7.1 <6"
   moment@<2.31.0: ">=2.31.0 <3"
   postcss-selector-parser@<7.1.6: ">=7.1.6 <8"
   proxy-addr@<2.0.8: ">=2.0.8 <3"
