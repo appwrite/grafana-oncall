@@ -172,7 +172,7 @@ services:
   redis:
     container_name: redis
     labels: *oncall-labels
-    image: redis:8.10.3
+    image: redis:8.12.2
     restart: always
     ports:
       - "6379:6379"
@@ -195,7 +195,7 @@ services:
   rabbitmq:
     container_name: rabbitmq
     labels: *oncall-labels
-    image: "rabbitmq:4.4.1-management"
+    image: "rabbitmq:4.4.2-management"
     restart: always
     environment:
       RABBITMQ_DEFAULT_USER: "rabbitmq"
